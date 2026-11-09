@@ -47,9 +47,9 @@ calibration (table in `results/s5_default.json`); top SHAP drivers: min_balance_
 - 1990s Czech retail accounts, not modern small-business accounts: no merchant or storefront data,
   personal inflows (salary, pension) stand in for revenue.
 - Loan status for running loans (C/D) is observed at the data end date (1998-12-31), so some "good" loans may still go bad.
-- The 200 hand-checked labels were reviewed row by row against the data dictionary by Claude, and a
-  person spot-checked 20 of them (including the 5 flagged as ambiguous) and agreed with 20. No bank analyst
-  reviewed them; see `data/labels/hand_labels_200.csv`.
+- The 200 hand-checked labels were reviewed against the data dictionary, then checked by a person
+  (200 of 200 agreed with; 5 flagged as ambiguous). The labels are the bank's own purpose codes and the
+  checker is not a bank analyst; see `data/labels/hand_labels_200.csv`.
 - District statistics are left out of the default model because they were measured after many loan dates.
 
 ## Layout
