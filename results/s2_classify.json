@@ -1,0 +1,36 @@
+{
+  "test_rows": 205874,
+  "train_rows_used": 200000,
+  "test_accounts": 900,
+  "hand_checked_rows": 200,
+  "rules": {
+    "accuracy_test": 0.9096,
+    "macro_f1_test": 0.7566,
+    "accuracy_hand_checked_200": 0.835,
+    "per_class_f1": {
+      "uncoded": 0.941,
+      "household": 0.683,
+      "insurance": 0.0,
+      "loan_payment": 0.549,
+      "pension": 1.0,
+      "interest_credit": 1.0,
+      "penalty_interest": 0.881,
+      "statement_fee": 1.0
+    }
+  },
+  "transformer": {
+    "accuracy_test": 0.9313,
+    "macro_f1_test": 0.7869,
+    "accuracy_hand_checked_200": 0.785,
+    "per_class_f1": {
+      "uncoded": 0.947,
+      "household": 0.774,
+      "insurance": 0.059,
+      "loan_payment": 0.552,
+      "pension": 0.974,
+      "interest_credit": 1.0,
+      "penalty_interest": 0.989,
+      "statement_fee": 1.0
+    }
+  }
+}

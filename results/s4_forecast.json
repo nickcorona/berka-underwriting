@@ -1,0 +1,20 @@
+{
+  "origins": 12,
+  "first_origin": "1998-01-01",
+  "last_origin": "1998-12-01",
+  "accounts_per_origin_mean": 4073.2,
+  "forecasts": 48878,
+  "mean_monthly_inflow": 17973.1,
+  "seasonal_naive": {
+    "wape": 0.4242,
+    "mae": 7624.6,
+    "interval_coverage_80": 0.799,
+    "interval_mean_width": 9677.0
+  },
+  "gradient_boosting": {
+    "wape": 0.2921,
+    "mae": 5249.9,
+    "interval_coverage_80": 0.8442,
+    "interval_mean_width": 17729.5
+  }
+}

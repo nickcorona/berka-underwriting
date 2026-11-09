@@ -1,0 +1,81 @@
+{
+  "loans": 682,
+  "bad_rate": 0.1114,
+  "cv": "10x repeated stratified 5-fold",
+  "baseline_logistic_2_ratios": {
+    "auc_mean": 0.8223,
+    "auc_std": 0.0414,
+    "brier": 0.0822,
+    "brier_climatology": 0.099,
+    "calibration_5_bins": [
+      {
+        "n": 137,
+        "mean_pred": 0.0031,
+        "observed": 0.0073
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.0161,
+        "observed": 0.0074
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.1072,
+        "observed": 0.1176
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.17,
+        "observed": 0.0809
+      },
+      {
+        "n": 137,
+        "mean_pred": 0.2615,
+        "observed": 0.3431
+      }
+    ]
+  },
+  "gradient_boosting_all_features": {
+    "auc_mean": 0.8942,
+    "auc_std": 0.0382,
+    "brier": 0.0562,
+    "brier_climatology": 0.099,
+    "calibration_5_bins": [
+      {
+        "n": 137,
+        "mean_pred": 0.0105,
+        "observed": 0.0146
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.017,
+        "observed": 0.0074
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.0324,
+        "observed": 0.0368
+      },
+      {
+        "n": 136,
+        "mean_pred": 0.0664,
+        "observed": 0.0662
+      },
+      {
+        "n": 137,
+        "mean_pred": 0.4012,
+        "observed": 0.4307
+      }
+    ]
+  },
+  "shap_mean_abs_top8": {
+    "min_balance_12m": 0.724,
+    "cv_inflow_12m": 0.3771,
+    "avg_net_12m": 0.3079,
+    "share_days_negative": 0.2903,
+    "amount": 0.2609,
+    "payments": 0.1536,
+    "payment_to_avg_balance": 0.1132,
+    "avg_balance_12m": 0.0674
+  }
+}

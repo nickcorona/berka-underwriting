@@ -1,0 +1,9 @@
+{
+  "transactions": 1056320,
+  "accounts": 4500,
+  "date_min": "1993-01-01",
+  "date_max": "1998-12-31",
+  "share_with_purpose_code": 0.4932,
+  "account_months": 185326,
+  "days_reconciling_within_rounding": 1.0
+}

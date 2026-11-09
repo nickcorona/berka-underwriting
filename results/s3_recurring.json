@@ -1,0 +1,12 @@
+{
+  "counterparty_series": 9084,
+  "outflow_series_scored": 6842,
+  "outflow_detected_recurring": 5817,
+  "outflow_precision_vs_standing_orders": 1.0,
+  "outflow_base_rate_standing_orders": 0.8584,
+  "outflow_recall_vs_standing_orders": 0.9905,
+  "inflow_detected_recurring": 1177,
+  "inflow_pension_series": 740,
+  "inflow_recall_on_pension_series": 1.0,
+  "inflow_detected_share_coded_pension": 0.6287
+}
