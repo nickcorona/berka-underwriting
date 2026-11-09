@@ -15,7 +15,10 @@ fc_cut = 1 - gb["wape"] / sn["wape"]
 full_w = "beats" if t2["accuracy_test"] > r2["accuracy_test"] else "does not beat"
 hand_w = "beats" if t2["accuracy_hand_checked_200"] > r2["accuracy_hand_checked_200"] else "does not beat"
 cmp_line = f"The transformer {full_w} the rules on the full test set and {hand_w} them on the balanced hand-checked sample:"
-n_flagged = int((pd.read_csv(LABELS / "hand_labels_200.csv")["check_note"] != "consistent with data dictionary").sum())
+labels = pd.read_csv(LABELS / "hand_labels_200.csv").fillna("")
+n_flagged = int((labels["check_note"] != "consistent with data dictionary").sum())
+n_human = int(labels["nick_spot_check"].str.startswith("agreed").sum())
+n_human_total = int((labels["nick_spot_check"] != "").sum())
 wide = "slightly conservative (wider than nominal)" if gb["interval_coverage_80"] > 0.82 else ("close to nominal" if gb["interval_coverage_80"] >= 0.78 else "too narrow")
 
 md = f"""# Cash-flow underwriting on bank transactions (Berka, PKDD'99)
@@ -67,8 +70,9 @@ calibration (table in `results/s5_default.json`); top SHAP drivers: {shap_top}.
 - 1990s Czech retail accounts, not modern small-business accounts: no merchant or storefront data,
   personal inflows (salary, pension) stand in for revenue.
 - Loan status for running loans (C/D) is observed at the data end date ({s1['date_max']}), so some "good" loans may still go bad.
-- The {s2['hand_checked_rows']} hand-checked labels were reviewed row by row against the data dictionary by Claude, not by a
-  bank analyst; {n_flagged} ambiguous rows are flagged in `data/labels/hand_labels_200.csv`.
+- The {s2['hand_checked_rows']} hand-checked labels were reviewed row by row against the data dictionary by Claude, and a
+  person spot-checked {n_human_total} of them (including the {n_flagged} flagged as ambiguous) and agreed with {n_human}. No bank analyst
+  reviewed them; see `data/labels/hand_labels_200.csv`.
 - District statistics are left out of the default model because they were measured after many loan dates.
 
 ## Layout
