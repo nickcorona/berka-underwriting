@@ -15,6 +15,7 @@ from common import LABELS, PROC, SEED, save_json
 CLASSES = ["uncoded", "household", "insurance", "loan_payment", "pension", "interest_credit",
            "penalty_interest", "statement_fee"]
 FIELDS = ["type", "operation", "bank", "has_partner", "amt_bin", "day", "round100", "fee_amt", "has_cents"]
+N_LAYERS = 2
 torch.manual_seed(SEED)
 np.random.seed(SEED)
 
@@ -57,7 +58,7 @@ class TinyTransformer(torch.nn.Module):
         self.pos = torch.nn.Parameter(torch.randn(len(vocab_sizes) + 1, d) * 0.02)
         self.cls = torch.nn.Parameter(torch.zeros(1, 1, d))
         layer = torch.nn.TransformerEncoderLayer(d_model=d, nhead=4, dim_feedforward=64, dropout=0.1, batch_first=True)
-        self.enc = torch.nn.TransformerEncoder(layer, num_layers=2)
+        self.enc = torch.nn.TransformerEncoder(layer, num_layers=N_LAYERS)
         self.head = torch.nn.Linear(d, n_classes)
 
     def forward(self, x):
@@ -115,7 +116,7 @@ def main():
 
     save_json("s2_classify.json", {
         "test_rows": int(len(test)), "train_rows_used": int(len(Xs)), "test_accounts": len(test_acc),
-        "hand_checked_rows": int(hmask.sum()),
+        "hand_checked_rows": int(hmask.sum()), "transformer_layers": N_LAYERS, "n_classes": len(CLASSES),
         "rules": scores(pred_rules), "transformer": scores(pred_tf),
     })
 

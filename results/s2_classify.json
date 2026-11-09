@@ -3,6 +3,8 @@
   "train_rows_used": 200000,
   "test_accounts": 900,
   "hand_checked_rows": 200,
+  "transformer_layers": 2,
+  "n_classes": 8,
   "rules": {
     "accuracy_test": 0.9096,
     "macro_f1_test": 0.7566,

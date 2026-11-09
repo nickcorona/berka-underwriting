@@ -46,7 +46,7 @@ calibration (table in `results/s5_default.json`); top SHAP drivers: min_balance_
 - Small n: 682 loans and 76 defaults; AUC moves by about 0.04 across folds.
 - 1990s Czech retail accounts, not modern small-business accounts: no merchant or storefront data,
   personal inflows (salary, pension) stand in for revenue.
-- Loan status for running loans (C/D) is observed at the end of 1998, so some "good" loans may still go bad.
+- Loan status for running loans (C/D) is observed at the data end date (1998-12-31), so some "good" loans may still go bad.
 - The 200 hand-checked labels were reviewed row by row against the data dictionary by Claude, not by a
   bank analyst; 5 ambiguous rows are flagged in `data/labels/hand_labels_200.csv`.
 - District statistics are left out of the default model because they were measured after many loan dates.

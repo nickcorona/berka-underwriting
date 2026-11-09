@@ -88,6 +88,7 @@ def main():
         "date_max": str(t["date"].max().date()),
         "share_with_purpose_code": round(float(t["category"].notna().mean()), 4),
         "account_months": int(len(m)),
+        "amount_rounding_step": round(float(np.median(np.diff(np.sort(t.loc[t["category"].eq("interest_credit"), "amount"].unique())))), 2),
         "days_reconciling_within_rounding": round(float(day["reconciles"].mean()), 4),
     })
 

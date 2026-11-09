@@ -1,4 +1,5 @@
-"""Step 6: render README.md. Every number below is read from results/*.json; none is typed by hand."""
+"""Step 6: render README.md. Every number in the output is read from results/*.json or the labels file;
+the only digits typed here are names (PKDD'99, the 1990s, 1998 status date, step numbers)."""
 import pandas as pd
 from common import LABELS, ROOT, load_json
 from features import FEATURES
@@ -30,7 +31,7 @@ runs the leakage guard.
 ## Data
 {s1['transactions']:,} transactions on {s1['accounts']:,} accounts, {s1['date_min']} to {s1['date_max']}, plus
 {s5['loans']} loans with outcomes. The bank's purpose code is present on {pct(s1['share_with_purpose_code'])} of
-transactions. Same-day ordering in the raw file is unreliable and amounts are rounded to 0.1, so day-end
+transactions. Same-day ordering in the raw file is unreliable and amounts are rounded to {s1['amount_rounding_step']}, so day-end
 balances are rebuilt by chaining: {pct(s1['days_reconciling_within_rounding'])} of account-days reconcile within rounding.
 
 ## Results
@@ -39,10 +40,10 @@ balances are rebuilt by chaining: {pct(s1['days_reconciling_within_rounding'])} 
 |---|---|---|
 | 1. Clean + monthly cash flow | English codes, day-end balances, contiguous monthly series | {s1['account_months']:,} account-months |
 | 2. Transaction category ({len(r2['per_class_f1'])} classes) | Rules baseline | accuracy {pct(r2['accuracy_test'])}, macro F1 {r2['macro_f1_test']:.2f}; hand-checked {s2['hand_checked_rows']}: {pct(r2['accuracy_hand_checked_200'])} |
-| | Small transformer (field tokens, 2 layers) | accuracy {pct(t2['accuracy_test'])}, macro F1 {t2['macro_f1_test']:.2f}; hand-checked {s2['hand_checked_rows']}: {pct(t2['accuracy_hand_checked_200'])} |
+| | Small transformer (field tokens, {s2['transformer_layers']} layers) | accuracy {pct(t2['accuracy_test'])}, macro F1 {t2['macro_f1_test']:.2f}; hand-checked {s2['hand_checked_rows']}: {pct(t2['accuracy_hand_checked_200'])} |
 | 3. Recurring flows | Counterparty series: cadence, amount and day stability | outflows: precision {s3['outflow_precision_vs_standing_orders']:.3f}, recall {s3['outflow_recall_vs_standing_orders']:.3f} vs standing orders (base rate {s3['outflow_base_rate_standing_orders']:.3f}); pension inflows recall {s3['inflow_recall_on_pension_series']:.3f} |
-| 4. Next-month inflow forecast | Seasonal naive (same month last year) | WAPE {sn['wape']:.3f}; 80% interval coverage {pct(sn['interval_coverage_80'])} |
-| | Gradient boosting, quantile intervals | WAPE {gb['wape']:.3f}; 80% interval coverage {pct(gb['interval_coverage_80'])} |
+| 4. Next-month inflow forecast | Seasonal naive (same month last year) | WAPE {sn['wape']:.3f}; {int(round(100 * s4['interval_level']))}% interval coverage {pct(sn['interval_coverage_80'])} |
+| | Gradient boosting, quantile intervals | WAPE {gb['wape']:.3f}; {int(round(100 * s4['interval_level']))}% interval coverage {pct(gb['interval_coverage_80'])} |
 | 5. Loan default ({s5['loans']} loans, bad rate {pct(s5['bad_rate'])}) | Logistic on 2 ratios | AUC {lb['auc_mean']:.3f} (sd {lb['auc_std']:.3f}), Brier {lb['brier']:.3f} |
 | | Gradient boosting, {len(FEATURES)} pre-loan features | AUC {gm['auc_mean']:.3f} (sd {gm['auc_std']:.3f}), Brier {gm['brier']:.3f} (base-rate Brier {gm['brier_climatology']:.3f}) |
 
@@ -56,7 +57,7 @@ calibration (table in `results/s5_default.json`); top SHAP drivers: {shap_top}.
   (insurance F1 {t2['per_class_f1']['insurance']:.2f}). Telling them apart needs counterparty history, which is what step 3 provides.
 - Recurring outflows are almost all standing orders here, so the detector's job is mostly to reject the
   irregular remainder; the base rate is the bar to beat, not zero.
-- Gradient boosting cuts forecast error (WAPE) by {pct(fc_cut)} against the seasonal baseline; its 80% intervals are
+- Gradient boosting cuts forecast error (WAPE) by {pct(fc_cut)} against the seasonal baseline; its {int(round(100 * s4['interval_level']))}% intervals are
   {wide}.
 - Pre-loan liquidity (minimum balance, negative-balance days, inflow volatility) carries most of the
   default signal, as a credit officer would expect.
@@ -65,7 +66,7 @@ calibration (table in `results/s5_default.json`); top SHAP drivers: {shap_top}.
 - Small n: {s5['loans']} loans and {round(s5['loans'] * s5['bad_rate'])} defaults; AUC moves by about {gm['auc_std']:.2f} across folds.
 - 1990s Czech retail accounts, not modern small-business accounts: no merchant or storefront data,
   personal inflows (salary, pension) stand in for revenue.
-- Loan status for running loans (C/D) is observed at the end of 1998, so some "good" loans may still go bad.
+- Loan status for running loans (C/D) is observed at the data end date ({s1['date_max']}), so some "good" loans may still go bad.
 - The {s2['hand_checked_rows']} hand-checked labels were reviewed row by row against the data dictionary by Claude, not by a
   bank analyst; {n_flagged} ambiguous rows are flagged in `data/labels/hand_labels_200.csv`.
 - District statistics are left out of the default model because they were measured after many loan dates.

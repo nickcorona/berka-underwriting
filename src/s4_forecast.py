@@ -10,6 +10,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from common import PROC, SEED, save_json
 
+LEVEL = 0.8  # central prediction interval
 ORIGINS = pd.date_range("1998-01-01", "1998-12-01", freq="MS")
 LAGS = range(1, 13)
 
@@ -58,7 +59,7 @@ def main():
     save_json("s4_forecast.json", {
         "origins": len(ORIGINS), "first_origin": str(ORIGINS[0].date()), "last_origin": str(ORIGINS[-1].date()),
         "accounts_per_origin_mean": round(float(r.groupby("origin").size().mean()), 1),
-        "forecasts": int(len(r)), "mean_monthly_inflow": round(float(r["y"].mean()), 1),
+        "interval_level": LEVEL, "forecasts": int(len(r)), "mean_monthly_inflow": round(float(r["y"].mean()), 1),
         "seasonal_naive": summary("sn", "sn_lo", "sn_hi"),
         "gradient_boosting": summary("gb", "gb_lo", "gb_hi"),
     })

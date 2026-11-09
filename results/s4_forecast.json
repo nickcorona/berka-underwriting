@@ -3,6 +3,7 @@
   "first_origin": "1998-01-01",
   "last_origin": "1998-12-01",
   "accounts_per_origin_mean": 4073.2,
+  "interval_level": 0.8,
   "forecasts": 48878,
   "mean_monthly_inflow": 17973.1,
   "seasonal_naive": {

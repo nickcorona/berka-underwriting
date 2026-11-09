@@ -5,5 +5,6 @@
   "date_max": "1998-12-31",
   "share_with_purpose_code": 0.4932,
   "account_months": 185326,
+  "amount_rounding_step": 0.1,
   "days_reconciling_within_rounding": 1.0
 }
