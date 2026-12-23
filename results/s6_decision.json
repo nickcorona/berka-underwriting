@@ -1,0 +1,230 @@
+{
+  "assumptions": {
+    "lgd": 0.6,
+    "margin": 0.1,
+    "loss_budget": 0.05,
+    "max_months": 3.0
+  },
+  "cutoff": 0.1429,
+  "expected_defaults": 72.0441,
+  "actual_defaults": 76,
+  "bands": [
+    {
+      "band": "A",
+      "score_from": 0.0069,
+      "score_to": 0.0199,
+      "loans": 239,
+      "defaults": 2,
+      "predicted": 0.0126,
+      "observed": 0.0084,
+      "observed_low": 0.0023,
+      "observed_high": 0.03,
+      "calibrated": true,
+      "approved": true,
+      "expected_profit_per_100": 9.0392,
+      "realized_profit_per_100": 9.3785,
+      "limit_months": 3.0,
+      "avg_monthly_inflow": 27992.1334,
+      "avg_limit": 83976.4003,
+      "limit_default_rate": 0.0126,
+      "expected_loss_per_account": 635.3446,
+      "expected_loss_share_of_inflow": 0.0227
+    },
+    {
+      "band": "B",
+      "score_from": 0.0201,
+      "score_to": 0.0496,
+      "loans": 198,
+      "defaults": 7,
+      "predicted": 0.0326,
+      "observed": 0.0354,
+      "observed_low": 0.0172,
+      "observed_high": 0.0712,
+      "calibrated": true,
+      "approved": true,
+      "expected_profit_per_100": 7.7624,
+      "realized_profit_per_100": 7.0608,
+      "limit_months": 2.0,
+      "avg_monthly_inflow": 21986.5219,
+      "avg_limit": 43973.0438,
+      "limit_default_rate": 0.0354,
+      "expected_loss_per_account": 932.7615,
+      "expected_loss_share_of_inflow": 0.0424
+    },
+    {
+      "band": "C",
+      "score_from": 0.0502,
+      "score_to": 0.1422,
+      "loans": 137,
+      "defaults": 15,
+      "predicted": 0.0823,
+      "observed": 0.1095,
+      "observed_low": 0.0675,
+      "observed_high": 0.1728,
+      "calibrated": true,
+      "approved": true,
+      "expected_profit_per_100": 4.0505,
+      "realized_profit_per_100": 1.6796,
+      "limit_months": 0.5,
+      "avg_monthly_inflow": 23669.605,
+      "avg_limit": 11834.8025,
+      "limit_default_rate": 0.1095,
+      "expected_loss_per_account": 777.4688,
+      "expected_loss_share_of_inflow": 0.0328
+    },
+    {
+      "band": "D",
+      "score_from": 0.1432,
+      "score_to": 0.2926,
+      "loans": 43,
+      "defaults": 12,
+      "predicted": 0.1954,
+      "observed": 0.2791,
+      "observed_low": 0.1675,
+      "observed_high": 0.4269,
+      "calibrated": true,
+      "approved": false,
+      "expected_profit_per_100": -3.4287,
+      "realized_profit_per_100": -12.0413,
+      "limit_months": 0.0,
+      "avg_monthly_inflow": 18432.875,
+      "avg_limit": 0.0,
+      "limit_default_rate": 0.2791,
+      "expected_loss_per_account": 0.0,
+      "expected_loss_share_of_inflow": 0.0
+    },
+    {
+      "band": "E",
+      "score_from": 0.3105,
+      "score_to": 0.9849,
+      "loans": 65,
+      "defaults": 40,
+      "predicted": 0.6601,
+      "observed": 0.6154,
+      "observed_low": 0.4938,
+      "observed_high": 0.7241,
+      "calibrated": true,
+      "approved": false,
+      "expected_profit_per_100": -35.5879,
+      "realized_profit_per_100": -31.2508,
+      "limit_months": 0.0,
+      "avg_monthly_inflow": 18124.2847,
+      "avg_limit": 0.0,
+      "limit_default_rate": 0.6601,
+      "expected_loss_per_account": 0.0,
+      "expected_loss_share_of_inflow": 0.0
+    }
+  ],
+  "model": {
+    "approved": 574,
+    "approval_rate": 0.8416,
+    "bad_rate": 0.0418,
+    "profit": 4951813.2
+  },
+  "baseline_same_approvals": {
+    "approved": 574,
+    "approval_rate": 0.8416,
+    "bad_rate": 0.0627,
+    "profit": 3221184.0
+  },
+  "baseline_own_cutoff": {
+    "approved": 353,
+    "approval_rate": 0.5176,
+    "bad_rate": 0.0368,
+    "profit": 3144487.2
+  },
+  "approve_everyone": {
+    "approved": 682,
+    "approval_rate": 1.0,
+    "bad_rate": 0.1114,
+    "profit": -579932.4
+  },
+  "hindsight_best": {
+    "cutoff": 0.0968,
+    "profit": 5619566.4
+  },
+  "swap_in": {
+    "loans": 46,
+    "defaults": 3,
+    "bad_rate": 0.0652
+  },
+  "swap_out": {
+    "loans": 46,
+    "defaults": 15,
+    "bad_rate": 0.3261
+  },
+  "swap_gain": 1730629.2,
+  "swap_gain_low90": 674826.42,
+  "swap_gain_high90": 2839073.64,
+  "finished_loans": {
+    "loans": 234,
+    "bad_rate": 0.1325,
+    "bad_rate_approved": 0.0521
+  },
+  "loan_months_of_inflow_median": 6.2142,
+  "sensitivity": [
+    {
+      "lgd": 0.4,
+      "margin": 0.05,
+      "cutoff": 0.1111,
+      "approval_rate": 0.8079,
+      "bad_rate": 0.0309
+    },
+    {
+      "lgd": 0.4,
+      "margin": 0.1,
+      "cutoff": 0.2,
+      "approval_rate": 0.8754,
+      "bad_rate": 0.0503
+    },
+    {
+      "lgd": 0.4,
+      "margin": 0.15,
+      "cutoff": 0.2727,
+      "approval_rate": 0.9018,
+      "bad_rate": 0.0569
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.05,
+      "cutoff": 0.0769,
+      "approval_rate": 0.739,
+      "bad_rate": 0.0258
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.1,
+      "cutoff": 0.1429,
+      "approval_rate": 0.8416,
+      "bad_rate": 0.0418
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.15,
+      "cutoff": 0.2,
+      "approval_rate": 0.8754,
+      "bad_rate": 0.0503
+    },
+    {
+      "lgd": 0.8,
+      "margin": 0.05,
+      "cutoff": 0.0588,
+      "approval_rate": 0.6833,
+      "bad_rate": 0.0215
+    },
+    {
+      "lgd": 0.8,
+      "margin": 0.1,
+      "cutoff": 0.1111,
+      "approval_rate": 0.8079,
+      "bad_rate": 0.0309
+    },
+    {
+      "lgd": 0.8,
+      "margin": 0.15,
+      "cutoff": 0.1579,
+      "approval_rate": 0.8548,
+      "bad_rate": 0.0429
+    }
+  ]
+}

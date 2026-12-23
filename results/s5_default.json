@@ -36,9 +36,9 @@
     ]
   },
   "gradient_boosting_all_features": {
-    "auc_mean": 0.8942,
-    "auc_std": 0.0382,
-    "brier": 0.0562,
+    "auc_mean": 0.8949,
+    "auc_std": 0.0377,
+    "brier": 0.0561,
     "brier_climatology": 0.099,
     "calibration_5_bins": [
       {
@@ -58,24 +58,24 @@
       },
       {
         "n": 136,
-        "mean_pred": 0.0664,
+        "mean_pred": 0.0662,
         "observed": 0.0662
       },
       {
         "n": 137,
-        "mean_pred": 0.4012,
+        "mean_pred": 0.4006,
         "observed": 0.4307
       }
     ]
   },
   "shap_mean_abs_top8": {
-    "min_balance_12m": 0.724,
-    "cv_inflow_12m": 0.3771,
-    "avg_net_12m": 0.3079,
+    "min_balance_12m": 0.7241,
+    "cv_inflow_12m": 0.377,
+    "avg_net_12m": 0.3087,
     "share_days_negative": 0.2903,
     "amount": 0.2609,
     "payments": 0.1536,
     "payment_to_avg_balance": 0.1132,
-    "avg_balance_12m": 0.0674
+    "payment_to_inflow": 0.0655
   }
 }

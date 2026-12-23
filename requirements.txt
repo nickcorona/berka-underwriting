@@ -4,4 +4,5 @@ pyarrow
 scikit-learn
 torch
 shap
+matplotlib
 pytest

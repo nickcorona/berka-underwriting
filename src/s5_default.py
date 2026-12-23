@@ -19,6 +19,7 @@ from common import PROC, RAW, SEED, save_json
 from features import FEATURES, build_features
 
 BASELINE = ["payment_to_inflow", "min_balance_12m"]
+SCORE_NAMES = {"baseline_logistic_2_ratios": "baseline", "gradient_boosting_all_features": "model"}
 
 
 def load_loans():
@@ -32,6 +33,17 @@ def calib_table(y, p, bins=5):
     q = pd.qcut(p, bins, labels=False, duplicates="drop")
     d = pd.DataFrame({"y": y, "p": p, "bin": q}).groupby("bin").agg(n=("y", "size"), mean_pred=("p", "mean"), observed=("y", "mean"))
     return [{k: (round(float(v), 4) if k != "n" else int(v)) for k, v in r.items()} for r in d.to_dict("records")]
+
+
+def out_of_fold(mdl, X, y, cv):
+    """Average score per loan across repeats, using only models fit without that loan, plus each fold's AUC."""
+    aucs, oof_sum, oof_n = [], np.zeros(len(y)), np.zeros(len(y))
+    for tr, te in cv.split(X, y):
+        mdl.fit(X.iloc[tr], y[tr])
+        p = mdl.predict_proba(X.iloc[te])[:, 1]
+        aucs.append(roc_auc_score(y[te], p))
+        oof_sum[te] += p; oof_n[te] += 1
+    return oof_sum / oof_n, aucs
 
 
 def main():
@@ -49,18 +61,16 @@ def main():
     }
     cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=SEED)
     out = {"loans": int(len(y)), "bad_rate": round(float(y.mean()), 4), "cv": "10x repeated stratified 5-fold"}
+    scores = X[["loan_id", "amount", "avg_inflow_12m"]].assign(bad=y, status=loans.set_index("loan_id").loc[X["loan_id"], "status"].values)
     for name, (mdl, cols) in models.items():
-        aucs, oof_sum, oof_n = [], np.zeros(len(y)), np.zeros(len(y))
-        for tr, te in cv.split(X, y):
-            mdl.fit(X.iloc[tr][cols], y[tr])
-            p = mdl.predict_proba(X.iloc[te][cols])[:, 1]
-            aucs.append(roc_auc_score(y[te], p))
-            oof_sum[te] += p; oof_n[te] += 1
-        oof = oof_sum / oof_n
+        oof, aucs = out_of_fold(mdl, X[cols], y, cv)
+        scores[SCORE_NAMES[name]] = oof
         out[name] = {"auc_mean": round(float(np.mean(aucs)), 4), "auc_std": round(float(np.std(aucs)), 4),
                      "brier": round(float(brier_score_loss(y, oof)), 4),
                      "brier_climatology": round(float(brier_score_loss(y, np.full(len(y), y.mean()))), 4),
                      "calibration_5_bins": calib_table(y, oof)}
+
+    scores.to_parquet(PROC / "loan_scores.parquet", index=False)  # out-of-fold scores for step 6
 
     gb, cols = models["gradient_boosting_all_features"]
     imp = SimpleImputer(strategy="median").fit(X[cols])
